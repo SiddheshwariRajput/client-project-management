@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ProjectPro client and project management workspace">
+  <title>ProjectPro — Project Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="ProjectPro home">
+        <span class="brand-mark">P</span><span>project<span class="brand-blue">pro</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-page="projects"><span>▣</span> Projects</button>
+        <button class="nav-item" data-page="tasks"><span>☷</span> Tasks</button>
+        <button class="nav-item" data-page="milestones"><span>⚑</span> Milestones</button>
+        <button class="nav-item" data-page="time"><span>◷</span> Time tracking</button>
+        <button class="nav-item" data-page="clients"><span>♙</span> Clients</button>
+        <button class="nav-item" data-page="files"><span>▤</span> Files</button>
+        <button class="nav-item" data-page="team"><span>♧</span> Team</button>
+        <button class="nav-item" data-page="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="profile-mini"><div class="avatar">JD</div><div><strong id="sideUser">Jamie Davis</strong><small>Administrator</small></div><button id="logoutBtn" title="Sign out">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="crumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <label class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="Search anything..." aria-label="Search"></label>
+          <button class="icon-button" id="themeBtn" title="Toggle theme">☼</button>
+          <button class="icon-button notification" title="Notifications">♧</button>
+          <div class="avatar top-avatar">JD</div>
+        </div>
+      </header>
+      <section class="content" id="content"></section>
+      <footer class="footer">ProjectPro <span>•</span> Keep good work moving.</footer>
+    </main>
+  </div>
+
+  <dialog id="appDialog" class="modal">
+    <form method="dialog" id="modalForm">
+      <div class="modal-head"><h2 id="modalTitle">Add item</h2><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <div id="modalBody"></div>
+      <div class="modal-actions"><button class="btn btn-light" value="cancel">Cancel</button><button class="btn btn-primary" id="modalSave" value="default">Save</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
